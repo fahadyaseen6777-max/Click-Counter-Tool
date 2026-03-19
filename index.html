@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional Utility Tool Website featuring a Click/Tally Counter and a Word/Character Counter.">
+    <title>Utility Tools | Click & Word Counter</title>
+    <link rel="stylesheet" href="style.css?v=6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- SheetJS for Excel Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <!-- jsPDF for PDF Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">Clickliy</a>
+            <div class="nav-links" id="nav-menu">
+                <a href="index.html" class="active">Tools</a>
+                <a href="blog.html">Blog</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="header-actions" style="display: flex; align-items: center; gap: 0.5rem;">
+                <button id="theme-toggle" aria-label="Toggle dark mode"><i class="fa-solid fa-moon"></i> <span class="theme-text">Dark Mode</span></button>
+                <button class="menu-toggle" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Tool Tabs -->
+        <div class="tabs">
+            <a href="index.html" class="tab-btn active" style="text-decoration:none; display:inline-block; text-align:center;">Click Counter</a>
+            <a href="word-counter.html" class="tab-btn" style="text-decoration:none; display:inline-block; text-align:center;">Word Counter</a>
+        </div>
+
+        <!-- Click Counter Section -->
+        <div id="click-counter" class="tool-section active">
+            <div id="counters-container" class="counters-grid">
+                <!-- Counters will be injected dynamically by script.js -->
+            </div>
+
+            <div class="counter-mobile-footer" style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                <div class="counter-actions">
+                    <button id="add-counter-btn" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add Counter</button>
+                    <button id="history-counter-btn" class="btn btn-outline btn-sm"><i class="fa-solid fa-clock-rotate-left"></i> History</button>
+                    <button id="export-json-btn" class="btn btn-outline btn-sm"><i class="fa-solid fa-file-code"></i> JSON</button>
+                    <button id="export-excel-btn" class="btn btn-outline btn-sm"><i class="fa-solid fa-file-excel"></i> Excel</button>
+                    <button id="export-pdf-btn" class="btn btn-outline btn-sm"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+                </div>
+
+                <div id="click-history-container" class="history-container" style="display: none; margin-top: 1rem; padding: 1rem; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="margin: 0; font-size: 1.1rem;">Click History</h3>
+                        <button id="close-click-history" class="btn btn-outline-danger btn-sm" style="padding: 0.2rem 0.6rem;"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div id="click-history-list" style="max-height: 200px; overflow-y: auto; font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <!-- JS injected history -->
+                    </div>
+                </div>
+                
+                <hr style="border: none; border-top: 1px solid var(--border-color); width: 100%;">
+                
+                <div class="counter-global-toggles" style="display: flex; gap: 1rem; align-items: center; justify-content: center; font-weight: 500; font-size: 0.95rem; flex-wrap: wrap;">
+                    <label style="cursor: pointer; display: flex; align-items: center; gap: 0.25rem;"><input type="checkbox" id="toggle-sound" checked> Sound</label>
+                    <label style="cursor: pointer; display: flex; align-items: center; gap: 0.25rem;"><input type="checkbox" id="toggle-vibration" checked> Vibration</label>
+                    <span class="text-muted" style="font-size: 0.85rem;" title="Use Spacebar to count active counter, ESC to reset active counter"><i class="fa-regular fa-keyboard"></i> Shortcuts: Space / ESC</span>
+                </div>
+            </div>
+
+            <article class="seo-article">
+                <h1>The Ultimate Online Click Counter</h1>
+                <p>Welcome to the most reliable online click counter available today. It is designed to help you track anything with absolute precision. Whether you are counting people, inventory, or daily habits, this tool is perfect.</p>
+                
+                <h2>Why You Need a Tally Counter</h2>
+                <p>Maintaining an accurate count of items or events manually can quickly become overwhelming. Our digital click counter eliminates human error by securely storing your data entirely in the browser. You can seamlessly add multiple counters to track different metrics simultaneously. Furthermore, the intuitive design ensures that anyone can start counting instantly without a learning curve.</p>
+
+                <h3>Advanced Features for Professionals</h3>
+                <p>We have engineered this tool specifically to meet the high demands of professional environments. It includes audio feedback and tactile vibration to confirm every single successful interaction. Users can leverage convenient keyboard shortcuts like the spacebar for rapid counting. Additionally, robust export options allow you to download your tracking data in PDF, Excel, or JSON formats easily.</p>
+
+                <h4>Boost Your Daily Productivity</h4>
+                <p>Tracking your repetitive tasks visually is a proven method to enhance personal focus. Seeing the numbers increase provides a psychological reward that encourages consistent behavior. You can set custom increment steps to match the specific requirements of your workflow. Over time, analyzing your exported counting history will reveal valuable insights into your routines.</p>
+
+                <h3>Conclusion</h3>
+                <p>In summary, leveraging a digital tally counter can seamlessly transform how you track daily metrics, habits, and professional inventory. With our robust features like keyboard shortcuts and PDF exports, precision counting has never been easier or more reliable.</p>
+            </article>
+        </div>
+
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content" style="flex-direction: column; text-align: center; gap: 1.5rem;">
+            <div class="footer-about">
+                <a href="index.html" class="logo" style="justify-content: center; margin-bottom: 0.5rem;">Clickliy</a>
+                <p class="text-muted" style="max-width: 500px; margin: 0 auto;">Your ultimate toolkit for precision counting and advanced text analysis. Fast, reliable, and entirely client-side for maximum privacy.</p>
+            </div>
+            <div class="social-icons" style="display:flex; justify-content:center; gap:1.25rem; font-size:1.5rem;">
+                <a href="https://pinterest.com" target="_blank" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+                <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://api.whatsapp.com/send" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+            <div class="footer-links" style="display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap;">
+                <a href="blog.html">Blog</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <p class="text-muted" style="font-size:0.85rem;">&copy; 2026 Clickliy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js?v=2"></script>
+</body>
+</html>
